@@ -2,13 +2,13 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  workflow_dispatch:        # adds a "Run workflow" button in the Actions tab
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     permissions:
-      contents: read        # checkout needs this once you list permissions
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -16,9 +16,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          CI: false   # otherwise CRA treats lint warnings as errors and fails the build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public
+          path: ./build
       - id: deployment
         uses: actions/deploy-pages@v4
