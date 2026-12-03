@@ -33,7 +33,7 @@ function App() {
   const isAdminRoute = window.location.pathname.startsWith("/admin");
 
   return (
-    <Router>
+    <Router basename={process.env.PUBLIC_URL}>
 
       {/* ADMIN NAVBAR */}
       {isAdminRoute && authorized && (
