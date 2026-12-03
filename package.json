@@ -2,6 +2,7 @@
   "name": "government-assistance-website",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://layug-charlz.github.io/government-assistance-website",
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
